@@ -58,6 +58,15 @@ class Product(BaseModel):
     def __str__(self) -> str:
         return self.product_name
 
+    def get_product_price_by_size(self, size):
+        variant = self.size_variant.filter(size_name=size).first()
+        return self.price + (variant.price if variant else 0)
+
+    @property
+    def main_image(self):
+        img = self.product_images.first()
+        return img.image.url if img and img.image else ""
+
 
 
 

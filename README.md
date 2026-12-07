@@ -128,3 +128,25 @@ testdriven.io
 
 Contributing
 Contributions are welcome! Please fork the repo, create a feature branch, and open a pull request. 
+
+
+## Run locally
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo        # 14 demo products in 4 categories
+python manage.py runserver
+```
+
+## Deploy to Render
+
+The repo includes a `render.yaml` blueprint and a `build.sh` script.
+
+1. In Render, choose **New → Blueprint** and select this repository.
+2. Render creates the `nava-store` web service, generates `SECRET_KEY` and runs `build.sh`. The build installs dependencies, collects static files, runs migrations and seeds the demo catalogue.
+3. Optional settings:
+   - `DATABASE_URL`: use Postgres so accounts persist across redeploys. Without it, the app uses SQLite seeded at build time.
+   - `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD`: create an admin account during the build.
+   - `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`: send email over SMTP. Without them, emails are printed to the console.

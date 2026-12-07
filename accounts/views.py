@@ -117,6 +117,10 @@ def login(request):
     return render(request, "accounts/login.html")
 
 def reset_admin_password(request):
+    from django.conf import settings
+    from django.http import Http404
+    if not settings.DEBUG:
+        raise Http404()
     """Development utility to reset an admin user's password (remove in production)"""
     if request.method == "POST":
         email = request.POST.get("email")
@@ -207,3 +211,10 @@ def reset_admin_password(request):
     
 #     except Exception as e:
 #         return HttpResponse('Invalid Email token')
+
+def logout_view(request):
+    from django.contrib.auth import logout
+    if request.method == "POST":
+        logout(request)
+        messages.success(request, "You have been signed out.")
+    return redirect("/")

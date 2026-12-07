@@ -145,7 +145,7 @@ def get_product(request, slug):
 def buy_now(request,id):
     product =get_object_or_404(Product,id=id)
    
-    return render(request , 'product/buy_now.html' , {'peoduct': product})
+    return render(request , 'product/buy_now.html' , {'product': product})
 
 def home(request):
     categories = Category.objects.all()  # Fetch all categories
@@ -211,6 +211,7 @@ def cart_view(request):
     cart_items = request.session.get('cart_items', [])
     return render(request, 'accounts/cart_item.html', {'cart_items': cart_items})
 
+@login_required
 def add_product(request):
     """
     View for adding a new product with images
@@ -285,6 +286,7 @@ def add_product(request):
 
 # API endpoints for color and size variants
 @csrf_exempt
+@login_required
 def add_color(request):
     if request.method != 'POST':
         return JsonResponse({'status': 'error', 'message': 'Only POST method allowed'}, status=405)
@@ -328,6 +330,7 @@ def add_color(request):
         return JsonResponse({'status': 'error', 'message': str(e)}, status=500)
 
 @csrf_exempt
+@login_required
 def add_size(request):
     if request.method != 'POST':
         return JsonResponse({'status': 'error', 'message': 'Only POST method allowed'}, status=405)
@@ -372,6 +375,7 @@ def add_size(request):
 
 # API endpoint for category creation
 @csrf_exempt
+@login_required
 def add_category(request):
     if request.method != 'POST':
         return JsonResponse({'status': 'error', 'message': 'Only POST method allowed'}, status=405)
